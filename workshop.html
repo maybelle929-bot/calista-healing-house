@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>散會以後｜Calista 企業講座</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efe4;color:#392e30;font:17px/1.85 system-ui}main{max-width:660px;margin:auto;padding:24px 18px 80px}header,#gift{background:radial-gradient(ellipse at 110% -5%,#c78251,transparent 48%),#482c3b;color:#fff5de;padding:32px 26px;border-radius:70px 8px 32px 8px}small,b{letter-spacing:.09em}h1,h2,blockquote{font-family:serif;line-height:1.5}h1{font-size:38px;margin:24px 0 6px}h2{font-size:24px}section{padding:22px 0;border-bottom:1px solid #cab9a9}button,input,textarea{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid #99776a;color:inherit;background:#fffaf1;width:100%;margin:5px 0}button{cursor:pointer;text-align:left}button:hover,button[aria-pressed=true],.go{background:#385852;color:white}.go{text-align:center}#nums{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#nums button{text-align:center}blockquote{font-size:22px;margin:16px 0;padding:14px;border-left:3px solid #b9794c}summary{cursor:pointer;padding:10px 0}#gift{margin-top:24px;overflow-wrap:anywhere;white-space:pre-line}#gift p{font:21px/1.85 serif}footer{font-size:14px;margin-top:24px}#math{overflow-wrap:anywhere}article{background:#e3ebe2;border-radius:18px;padding:18px}textarea{resize:vertical} @media print{main>*:not(#result),#result>*:not(#gift){display:none}#gift{background:white;color:black}}
+</style><main><header><small>Calista　／　企業講座限定練習</small><h1>散會以後</h1>你在會議裡照顧了什麼？<br>又把哪一句話，留給了下班後的自己？</header>
+<section><b>01　先別急著算生日</b><h2>下午五點四十，群組跳出一句話。</h2><blockquote>「客戶改了方向，明早九點要新版。誰可以接一下？」</blockquote>你手上還有一份今晚要交的報告。哪個反應最像你？<div id="choices"></div><article id="reply" hidden aria-live="polite"></article></section>
+<section><b>02　換個角度看自己</b><h2>用國曆生日練習生命靈數</h2>把西元年、月、日的每一位數字相加，再加到剩一位。例如 1990 年 5 月 24 日，算式是 1＋9＋9＋0＋0＋5＋2＋4＝30，3＋0＝3。<p>先在心裡算一次，再選你的答案。也可以直接挑一個好奇的數字。</p><div id="nums"></div>
+<details><summary>想核對算式？點這裡</summary><label>國曆生日（選填，八位數）<input id="dob" inputmode="numeric" maxlength="8" placeholder="例如 19900524" autocomplete="off"></label><button id="check" class="go">核對我的算法</button><div id="math" role="status"></div></details></section>
+<div id="result" hidden><section><h2 id="role"></h2><p id="scene"></p><article id="compare"></article><h2>把心裡那句話，練習說出口</h2><blockquote id="say"></blockquote><b>兩人練習　／　各 30 秒</b><p>一人讀出剛才的回答，另一人接一句「我聽見你很在意＿＿，我可以怎麼配合？」再交換。只分享願意說的部分，不必公開生日或數字。</p></section>
+<section><b>03　寫給下一個忙碌的自己</b><p id="prompt"></p><label>下次，我想試著……<textarea id="note" rows="2" maxlength="90" placeholder="例如，答應之前先看一眼自己的行事曆。"></textarea></label><div id="gift"><small>Calista　／　散會以後</small><h2 id="title"></h2><p id="letter"></p><div id="mine"></div><br>願你下班時，也把自己帶回家。</div><button id="copy" class="go">複製這封信</button><span role="status" id="status"></span><button id="reset">清空這次練習</button></section></div>
+<footer>Calista 心靈療癒小屋　·　講座贈禮<br>生日和書寫內容只在當頁處理，重新整理即清空。想保留這封信，可以截圖或複製。這是簡化的自我探索練習，請勿用於人格判定、招募或考核。</footer></main>
+<script>
+const el=id=>document.getElementById(id)
+const choices=[
+['我先接，其他的晚點再想。','你讓大家鬆了一口氣。輪到你趕報告時，誰能替你接一小段？'],
+['先看看誰還有空，別又落在同一個人身上。','你注意到工作怎麼分。算人力時，記得把自己今晚的安排也算進去。'],
+['先問清楚，客戶到底想改哪裡？','你想替大家省下白忙的時間。問完需求，也可以問誰有權決定哪些工作延後。'],
+['我先把手機放下，想一想再回。','你替自己留了一點時間。如果怕同事以為你沒看到，可以先說「我六點前回覆能接的範圍」。']]
+const data=[
+['開創者','群組安靜了十秒，你就開始分工。你很會讓卡住的事動起來，有時卻在開完頭以後，順手把收尾也包了。','我可以先定方向。誰能接手整理，八點前一起確認？','有些事因為你起頭，才有了後來。今晚，試著把做到一半的檔案交出去。讓另一個人也有機會說，剩下的我來。','哪一段工作可以交棒？'],
+['協調者','你留意到最常加班的同事今天沒回話。你能聽見沉默裡的為難，但大家也許一直以為你都方便。','我今晚也有期限。我們各說一下能支援的時間，好嗎？','你很熟悉每個人的難處。希望下次有人問大家方不方便時，你願意停一下，聽聽自己心裡那個很小聲的「今天有點難」。','今天你希望誰也問問你的安排？'],
+['表達者','你可能先丟一個貼圖解圍，再把混亂的要求講成大家聽得懂的話。笑聲過後，別人未必知道你也著急。','我可以整理對客戶的說法。老實說我也有點趕，需要有人幫忙核對。','今天你讓一場尷尬的會議有了笑聲。回到家，若有人問起今天過得如何，你可以把那個笑話留到明天，先說今天真的很累。','哪一句真心話，常被你笑著帶過？'],
+['建構者','你已經在腦中排好版本、截止時間和檢查順序。臨時插單最難受的地方，可能是原先答應別人的事也跟著亂了。','兩件事都要準時，需要再一個人。請幫我確認哪一件先交。','那張被改得密密麻麻的行程表，記得你今天調整過多少次。把明早第一步寫下來，就可以闔上本子了。空白的晚上也值得保留。','哪件事做到什麼程度就能收工？'],
+['探索者','你想到可以先用舊版做一頁示意，省下整份重做的時間。但你一口氣提出三種方法，大家可能以為三種你都願意做。','我先做一頁示意，方向確認後，我們再決定要改多少。','你總能多找出一條路。今晚，只走其中一條就好。那些還沒試的好點子，留在筆記裡，明天依然找得到。','你想先試哪個最小的版本？'],
+['照顧者','你知道同事要接孩子，也記得新人還不熟流程。你說「我來就好」的速度，可能比打開自己行事曆還快。','我能陪你對一次流程，六點半後要留給自己的報告。','你也許很久沒吃過一頓不用看訊息的晚餐了。今天替別人想好退路時，也替自己留一雙筷子，趁飯還熱，坐下來慢慢吃。','今晚你想保留哪一小段時間？'],
+['思考者','大家開始動手時，你還在比對客戶前後兩封信。你找到一句互相矛盾的要求，卻想等查得更完整才開口。','我發現兩個版本有衝突，先提醒大家。我再花十分鐘確認。','你願意多看一眼，可能替團隊省下一整晚。有些發現剛浮上來時還很模糊，你可以邀請一個人，陪你把它看清楚。','哪個疑問可以先說出來？'],
+['實踐者','你很快算出剩下的人力和時間，知道明早要交什麼才有用。大家等你拍板時，你可能很難承認手上的資源已經不夠。','明早可以交核心三頁。要完整版本，需要多一位夥伴或延到中午。','今天你做了好幾個很難的決定。那份成果裡，也有你願意說出限制的功勞。今晚可以把手機放遠一點，讓肩膀從耳朵旁慢慢落下來。','你想爭取時間、人力，還是縮小範圍？'],
+['整合者','你想到業務對客戶的承諾，也想到執行端已經改了三次。因為兩邊你都理解，最後很容易由你默默填起中間的缺口。','我能整理雙方的共識。剩下兩個取捨，請負責人一起決定。','你替很多人把話說得更容易被聽懂。今天，也給自己的那一頁留點位置。若有一件事還沒有共識，就讓它暫時停在「待討論」。','哪個決定可以交還給真正的負責人？']]
+let pick=-1,num=0
+function buttons(id,labels,cb){labels.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>{for(const a of el(id).children)a.setAttribute('aria-pressed',a===b);cb(i)};el(id).append(b)})}
+function show(){if(!num)return;const [name,s,q,l,p]=data[num-1];el('result').hidden=false;el('role').textContent=num+' 號 · '+name;el('scene').textContent=s;el('compare').textContent=(pick<0?'回想你當時會怎麼回答。':'你剛才選了「'+choices[pick][0]+'」')+' 哪裡和這段描述相似？哪裡不同？如果換成自己信任的主管，你會改口嗎？請以自己的經驗為準。';el('say').textContent=q;el('prompt').textContent=p;el('title').textContent='給今天的'+name;el('letter').textContent=l;el('status').textContent=''}
+buttons('choices',choices.map(x=>x[0]),i=>{pick=i;el('reply').hidden=false;el('reply').textContent=choices[i][1];show()})
+buttons('nums',data.map((_,i)=>i+1),i=>{num=i+1;show()})
+el('check').onclick=()=>{let v=el('dob').value,d=new Date(+v.slice(0,4),+v.slice(4,6)-1,+v.slice(6)),o=el('math');if(!/^\d{8}$/.test(v)||d>new Date()||d.getFullYear()!==+v.slice(0,4)||d.getMonth()+1!==+v.slice(4,6)||d.getDate()!==+v.slice(6)){o.textContent='請確認八位數生日，日期不能晚於今天。';return}let steps=[];while(v.length>1){let t=[...v].reduce((a,b)=>a+Number(b),0);steps.push([...v].join('＋')+'＝'+t);v=String(t)}o.textContent=steps.join('，')+'。'+(num===+v?'你算對了！':'算出來是 '+v+' 號。');el('nums').children[v-1].click();el('dob').value=''}
+el('note').oninput=()=>{el('mine').textContent=el('note').value?'我想留給自己的約定｜'+el('note').value:'';el('status').textContent=''}
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('gift').innerText);el('status').textContent='已複製，可以貼到自己的備忘錄。'}catch{el('status').textContent='請截圖保存上方信件。'}}
+el('reset').onclick=()=>{el('note').value=el('dob').value='';location.reload()}
+</script></html>
